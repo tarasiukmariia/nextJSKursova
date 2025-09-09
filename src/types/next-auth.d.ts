@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+// src/types/next-auth.d.ts
 import NextAuth, { DefaultSession, DefaultUser } from "next-auth";
 
 declare module "next-auth" {
@@ -7,12 +9,10 @@ declare module "next-auth" {
       role: "ADMIN" | "USER";
     } & DefaultSession["user"];
   }
-
   interface User extends DefaultUser {
     role: "ADMIN" | "USER";
   }
 }
-
 declare module "next-auth/jwt" {
   interface JWT {
     id: string;
